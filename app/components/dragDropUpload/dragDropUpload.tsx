@@ -23,7 +23,7 @@ export function DragDropUpload({ showForm: showUploadForm, onUpload, appBar, chi
   // Read file from dnd or input and notify parent
   const handleFile = (file: File) => {
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.addEventListener("load", () => {
       const srtString = reader.result
       if (srtString && typeof srtString === "string") {
         const parsedLines = srtParser.fromSrt(srtString)
@@ -32,7 +32,7 @@ export function DragDropUpload({ showForm: showUploadForm, onUpload, appBar, chi
           lines: parsedLines.map((line, index) => ({
             id: index + 1,
             startTime: line.startTime,
-            startTimeMillis: line.startMilliseconds ,
+            startTimeMillis: line.startMilliseconds,
             endTime: line.endTime,
             endTimeMillis: line.endMilliseconds,
             text: line.text,
@@ -41,10 +41,10 @@ export function DragDropUpload({ showForm: showUploadForm, onUpload, appBar, chi
           selectedLineIndex: null
         })
       }
-    };
-    reader.onerror = () => {
+    });
+    reader.addEventListener("error", () => {
       console.log("Error reading the file. Please try again.", "error");
-    };
+    });
     reader.readAsText(file);
   }
 
@@ -85,6 +85,7 @@ export function DragDropUpload({ showForm: showUploadForm, onUpload, appBar, chi
     }
   };
 
+  // oxlint-disable-next-line unicorn/consistent-function-scoping
   const handleDragOver = (e: React.DragEvent) => {
     // Needed to allow dropping
     e.preventDefault();

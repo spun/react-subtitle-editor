@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 
-export type Theme = "system" | "light" | "dark";
+const THEMES = ["system", "light", "dark"] as const;
+export type Theme = (typeof THEMES)[number];
+
+function isTheme(value: unknown): value is Theme {
+  return THEMES.some(theme => theme === value);
+}
 
 /**
  * Use localStorage to store selected theme.
@@ -8,7 +13,8 @@ export type Theme = "system" | "light" | "dark";
 export function useTheme(defaultValue: Theme = "system") {
 
   const [theme, setTheme] = useState<Theme>(() => {
-    return (localStorage.getItem("theme") as Theme | null) ?? defaultValue;
+    const stored = localStorage.getItem("theme");
+    return isTheme(stored) ? stored : defaultValue;
   });
 
   // Update localStorage whenever theme changes
@@ -18,9 +24,9 @@ export function useTheme(defaultValue: Theme = "system") {
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       console.log("storage event ", e.key)
-      if (e.key === "theme" && e.newValue) {
+      if (e.key === "theme" && isTheme(e.newValue)) {
         console.log("storage event in")
-        setTheme(e.newValue as Theme);
+        setTheme(e.newValue);
       }
     };
 

@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "vitest",
+    "import"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "eqeqeq": "error",
+    "react/rules-of-hooks": "error",
+    // no .toSort() available in our ES2022 target
+    "unicorn/no-array-sort": "off",
+    // this rule is not necessary on React 17+
+    "react/react-in-jsx-scope": "off",
+    // allow for css imports
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": [
+          "**/*.css"
+        ]
+      }
+    ]
+  },
+  "env": {
+    "builtin": true
+  }
+}

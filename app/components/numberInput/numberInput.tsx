@@ -53,7 +53,7 @@ export function NumberInput({ value, onChange, min: minValue, max: maxValue, ari
     const el = inputRef.current
     if (!el) {
       console.error("inputRef is not set")
-      return
+      return undefined
     }
 
     el.addEventListener("wheel", handleWheelEvent, { passive: false })

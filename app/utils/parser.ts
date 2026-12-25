@@ -52,7 +52,7 @@ class Parser {
     const minute = this.fixed_str_digit(2, a_minute, false);
     const second = this.fixed_str_digit(2, a_second, false);
 
-    return `${String(hour)}:${String(minute)}:${String(second)},${String(millisecond)}`;
+    return `${hour}:${minute}:${second},${millisecond}`;
   }
 
   /*
@@ -81,20 +81,14 @@ class Parser {
     how_many_digit: number,
     str: string,
     padEnd = true
-  ) {
-    if (str.length === how_many_digit) {
-      return str;
-    }
+  ): string {
     if (str.length > how_many_digit) {
       return str.slice(0, how_many_digit);
     }
-    if (str.length < how_many_digit) {
-      if (padEnd) {
-        return str.padEnd(how_many_digit, "0");
-      } else {
-        return str.padStart(how_many_digit, "0");
-      }
-    }
+
+    return padEnd
+      ? str.padEnd(how_many_digit, "0")
+      : str.padStart(how_many_digit, "0");
   }
 
   private tryComma(data: string) {

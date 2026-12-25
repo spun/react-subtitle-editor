@@ -8,14 +8,6 @@ updates:
     schedule:
       interval: "monthly"
     groups:
-      # Group eslint until eslint-plugin-react adds support for v10
-      eslint:
-        patterns:
-          - "eslint"
-      # Group typescript until typescript-eslint adds support for v7
-      typescript:
-        patterns:
-          - "typescript"
       updates:
         patterns: ["*"]
 
