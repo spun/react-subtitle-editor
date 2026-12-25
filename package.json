@@ -7,7 +7,7 @@
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
-    "lint": "eslint app",
+    "lint": "oxlint --deny-warnings app",
     "test": "vitest run",
     "coverage": "vitest run --coverage"
   },
@@ -25,6 +25,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.1.2",
+    "oxlint": "^1.99.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vite-tsconfig-paths": "^6.1.1",
