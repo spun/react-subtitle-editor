@@ -15,31 +15,31 @@ export function TimestampInput({ timestamp, onTimestampChange }: TimestampInputP
   const seconds = timestamp.seconds
   const millis = timestamp.milliseconds
 
-  const setHours = (hours: number) => {
+  const setHours = (newHours: number) => {
     onTimestampChange({
       ...timestamp,
-      hours: hours
+      hours: newHours
     })
   }
 
-  const setMinutes = (minutes: number) => {
+  const setMinutes = (newMinutes: number) => {
     onTimestampChange({
       ...timestamp,
-      minutes: minutes
+      minutes: newMinutes
     })
   }
 
-  const setSeconds = (seconds: number) => {
+  const setSeconds = (newSeconds: number) => {
     onTimestampChange({
       ...timestamp,
-      seconds: seconds
+      seconds: newSeconds
     })
   }
 
-  const setMillis = (millis: number) => {
+  const setMillis = (newMillis: number) => {
     onTimestampChange({
       ...timestamp,
-      milliseconds: millis
+      milliseconds: newMillis
     })
   }
 
