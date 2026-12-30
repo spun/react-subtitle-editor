@@ -69,23 +69,27 @@
         border-radius: 5px;
         color: var(--color-primary);
         cursor: pointer;
-        transition: .5s ease-in-out;
+        transition: background-color .5s ease-in-out, color .5s ease-in-out;
 
         &:hover {
           background-color: var(--color-primary);
           color: var(--color-on-primary);
         }
 
-        input[type="file"] {
-          display: none;
+        /* show the focus ring on the visible label when the hidden input gets focus */
+        &:has(input:focus-visible) {
+          outline: 2px solid var(--color-primary);
+          outline-offset: 3px;
         }
       }
     }
 
-    .loadDemo {
+    button.loadDemo {
+      font: inherit;
+      color: inherit;
+      background: none;
       margin: 8px;
       padding: 8px;
-      cursor: pointer;
       opacity: 0.7;
       transition: 0.5s ease;
 

@@ -1,3 +1,4 @@
+import { useId } from "react";
 import "./segmentedButton.css";
 
 interface SegmentedButtonOption<T> {
@@ -14,25 +15,27 @@ interface SegmentedButtonProps<T> {
 
 export function SegmentedButton<T>({ options, selected, onSelected: onOptionSelected }: SegmentedButtonProps<T>) {
 
+  const groupName = useId();
+
   const handleOptionSelected = (option: T) => {
     onOptionSelected(option)
   }
 
   return (
-    <ul className="segmentedButton">
-      {
-        options.map((option) => {
-          const isSelected = option.id === selected;
-          return (
-            <li
-              key={option.key}
-              className={isSelected ? "selected" : ""}
-              onClick={() => { handleOptionSelected(option.id) }}>
-              {option.text}
-            </li>
-          )
-        })
-      }
-    </ul>
-  )
+    <fieldset className="segmentedButton">
+      <legend className="srOnly">Options</legend>
+      {options.map((option) => (
+        <label key={option.key}>
+          <input
+            type="radio"
+            name={groupName}
+            className="srOnly"
+            checked={option.id === selected}
+            onChange={() => handleOptionSelected(option.id)}
+          />
+          {option.text}
+        </label>
+      ))}
+    </fieldset>
+  );
 }
