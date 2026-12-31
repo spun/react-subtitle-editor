@@ -1,6 +1,7 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import type { SubtitleFile } from "../../models/SubtitleFile";
 import { LineState } from '~/models/SubtitleLine';
+import { TextButton } from '../buttons/buttons';
 import Parser from '../../utils/parser'
 import './dragDropUpload.css'
 
@@ -108,11 +109,11 @@ export function DragDropUpload({ showForm: showUploadForm, onUpload, appBar, chi
           <div className="dropArea">
             <p className="dropCircle">Drop here</p>
             <label className="uploadButton">
-              <input type="file" accept=".srt,text/plain" onChange={handleFileChange} />
+              <input type="file" className="srOnly" accept=".srt,text/plain" onChange={handleFileChange} />
               Or click here to browse
             </label>
           </div>
-          <label className="loadDemo" onClick={handleDemoUpload}>or try a demo subtitle</label>
+          <TextButton className="loadDemo" onClick={handleDemoUpload}>or try a demo subtitle</TextButton>
         </section>
       ) : (
         <>

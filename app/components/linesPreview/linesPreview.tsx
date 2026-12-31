@@ -44,11 +44,13 @@ interface LineProps {
 function Line({ className, value, onClick, onUndo, onDelete }: LineProps) {
 
   return (
-    <li className={'line ' + (className ? `${className} ` : '') + (value.state === LineState.REMOVED ? 'removed ' : '') + (value.state === LineState.MODIFIED ? 'modified ' : '')} onClick={onClick}>
-      <div className="lineContent">
-        <p className="info">#{value.id} <span className="timestamp">{value.startTime}</span> ➔ <span className="timestamp">{value.endTime}</span></p>
-        <p className="content" >{value.state === LineState.MODIFIED ? value.updatedText : value.text}</p>
-      </div>
+    <li className={'line ' + (className ? `${className} ` : '') + (value.state === LineState.REMOVED ? 'removed ' : '') + (value.state === LineState.MODIFIED ? 'modified ' : '')}>
+      <button type="button" className="lineContent" aria-haspopup="dialog" onClick={onClick}>
+        <span className="info">#{value.id} <span className="timestamp">{value.startTime}</span> ➔ <span className="timestamp">{value.endTime}</span></span>
+        <span className="content">{value.state === LineState.MODIFIED ? value.updatedText : value.text}</span>
+        {value.state === LineState.REMOVED && <span className="srOnly">Marked for removal</span>}
+        {value.state === LineState.MODIFIED && <span className="srOnly">Modified</span>}
+      </button>
       <div className="lineActions">
         {value.state !== LineState.ENABLED &&
           <IconButton className="actionUndo" onClick={onUndo} ariaLabel="Undo changes"><UndoIcon /></IconButton>

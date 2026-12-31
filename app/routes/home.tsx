@@ -50,6 +50,14 @@ export default function Home() {
     }
   }
 
+  // Modify selected line to hide the line editor
+  const handleLineEditorClose = () => {
+    if (currentSubtitle !== null) {
+      const newAppState = updateSelectedLineIndexFromAppState(appState, null)
+      setAppState(newAppState)
+    }
+  }
+
   // Change line state to mark it as removed
   const handleLineUndo = (lineIndex: number) => {
     if (currentSubtitle !== null) {
@@ -166,7 +174,10 @@ export default function Home() {
 
               { /* Selected line editor. Outside of main to fill the whole width */}
               {currentSubtitle.selectedLineIndex !== null && appState.selectedPane === ActionPane.Lines &&
-                <LineEditor line={currentSubtitle.lines[currentSubtitle.selectedLineIndex]} onLineEdit={handleLineEdit} />
+                <LineEditor
+                  line={currentSubtitle.lines[currentSubtitle.selectedLineIndex]}
+                  onLineEdit={handleLineEdit}
+                  onClose={handleLineEditorClose} />
               }
             </main>
           </>

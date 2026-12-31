@@ -13,11 +13,21 @@ export function TopBar({ theme, setTheme, isFileOpen, onClose }: TopBarProps) {
 
   return (
     <nav className="topBar">
-      <div className="themeSelect">
-        <span className={theme === "system" ? 'selected' : ''} onClick={() => { setTheme("system") }}>System</span>
-        <span className={theme === "light" ? 'selected' : ''} onClick={() => { setTheme("light") }}>Light</span>
-        <span className={theme === "dark" ? 'selected' : ''} onClick={() => { setTheme("dark") }}>Dark</span>
-      </div>
+      <fieldset className="themeSelect">
+        <legend className="srOnly">Theme</legend>
+        {(["system", "light", "dark"] satisfies Theme[]).map((value) => (
+          <label key={value}>
+            <input
+              type="radio"
+              name="theme"
+              className="srOnly"
+              checked={theme === value}
+              onChange={() => setTheme(value)}
+            />
+            {value[0].toUpperCase() + value.slice(1)}
+          </label>
+        ))}
+      </fieldset>
       {isFileOpen &&
         <TextButton onClick={onClose}>Close</TextButton>
       }
